@@ -18,7 +18,7 @@ SELECT = {'poornima': ['183A0001.JPG', '183A0024.JPG', '183A0039.JPG', '183A0050
                        '183A0090.JPG', '183A0114.JPG', '183A0149.JPG', '183A0137.JPG', '183A0146.JPG']}
 SLUG = {'Mrs.Asha Narayan': 'Asha Narayan', 'KrishnaPriya': 'poornima', 'poornima': 'mrs-poornima'}
 # client page order on the site (anything not listed goes last, alphabetical)
-ORDER = ['anitha', 'asha-ravichandran', 'mohan', 'asha-narayan', 'poornima', 'preethi-illam', 'priya-meghanathan', 'ramakrishnan', 'sunil', 'suraj', 'yogeshwari', 'mrs-poornima']
+ORDER = ['anitha', 'asha-ravichandran', 'asha-narayan', 'suraj', 'priya-meghanathan', 'preethi-illam', 'mrs-poornima', 'yogeshwari', 'ramakrishnan', 'mohan', 'sunil', 'poornima']
 # Vimeo videos per client id (tools/videos.json), copied into the manifest
 VIDEOS = json.load(open(os.path.join(ROOT, 'tools', 'videos.json'), encoding='utf-8'))
 ROTATE = {('poornima', f): 90 for f in ('183A0090.JPG', '183A0149.JPG', '183A0146.JPG')}
