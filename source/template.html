@@ -68,6 +68,7 @@ h1,h2,h3{text-wrap:balance;margin:0;line-height:1.15}
 .vcard[data-ar="landscape"]{aspect-ratio:16/9}
 .vcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
 .vcard:hover img{transform:scale(1.03)}
+.vcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .vcard iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .vplay span{width:56px;height:56px;border-radius:999px;background:rgba(21,34,56,.78);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:20px;transition:background .2s,color .2s}
@@ -121,6 +122,15 @@ h1,h2,h3{text-wrap:balance;margin:0;line-height:1.15}
   .lb .nv{width:48px;height:48px;background:rgba(6,11,20,.55)}
   .gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 }
+/* room buttons on home */
+.hero{max-width:none}
+.rooms{padding-bottom:0}
+.roomgal{margin-top:20px}
+@media (max-width:700px){
+  .rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-top:6px}
+  .rooms .seg{padding:8px 4px;font-size:12px}
+  .roomgal{margin-top:12px}
+}
 </style>
 <link rel="icon" href="assets/logo.png">
 </head><body>
@@ -139,6 +149,10 @@ h1,h2,h3{text-wrap:balance;margin:0;line-height:1.15}
 const CLIENTS = @@MANIFEST@@;
 /* each client: {id,name,cover,images:[{n,tw,th,fw,fh}]}  ->  assets/<id>/thumb/<n>.webp and assets/<id>/full/<n>.webp */
 const A = 'assets/';
+/* which photos belong to which room (source/rooms.json); add new photo names there */
+const ROOMS = @@ROOMS@@;
+const TABS = [['','All Projects'],['living','Living Room'],['kitchen','Kitchen'],['bedroom','Bedroom'],['tv','TV Unit'],['pooja','Pooja Unit']];
+const roomItems = key => CLIENTS.flatMap(c=>c.images.filter(it=>((ROOMS[c.id]||{})[key]||[]).includes(it.n)).map(it=>({c,it})));
 const thumb = (c,i) => `${A}${c.id}/thumb/${i.n}.webp`;
 const bimg  = b => `${A}builders/${b.f}.${b.e}`;
 const badge = (b,cls) => b ? `<span class="badge"><img src="${bimg(b)}" alt="${esc(b.f)} builder logo" width="${b.w}" height="${b.h}" decoding="async"></span>` : '';
@@ -147,44 +161,50 @@ const app = document.getElementById('app');
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const FIRST_SCREEN = 12;
 
-function home(){
+function home(room=''){
+  const items = room ? roomItems(room) : [];
   app.innerHTML = `
   <section class="hero">
     <span class="eyebrow">Our projects</span>
     <h1>Crafting homes where you <em>belong.</em></h1>
-    <p>Explore our completed projects.</p>
+    <nav class="segs rooms" aria-label="Browse by room">${TABS.map(([k,l])=>`<button class="seg${k===room?' is-on':''}" data-room="${k}" aria-pressed="${k===room}">${l}</button>`).join('')}</nav>
   </section>
-  <div class="grid">${CLIENTS.map((c,k)=>{
+  ${room ? `<div class="gal roomgal">${items.map(({c,it},i)=>`<button data-i="${i}" aria-label="Open photo ${i+1}, ${esc(c.label)}"><img alt="${esc(c.label)}" src="${thumb(c,it)}" width="${it.tw}" height="${it.th}" ${i<8?'':'loading="lazy" '}decoding="async"></button>`).join('')}</div>` : `<div class="grid">${CLIENTS.map((c,k)=>{
     const hasImg=c.images && c.images.length>0;
     const i=hasImg?(c.images.find(x=>x.n===c.cover)||c.images[0]):null, eager=k<FIRST_SCREEN;
     const hasVid=(c.videos||[]).length>0;
-    const cover=hasImg?`<img class="cover" alt="${esc(c.label)}" src="${thumb(c,i)}" width="${i.tw}" height="${i.th}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`:`<span class="cover ph">Photos coming soon</span>`;
+    const poster=!hasImg&&hasVid&&c.videos[0].img;
+    const cover=poster?`<img class="cover" alt="${esc(c.label)}" src="${vthumb(c,poster)}" decoding="async">`:hasImg?`<img class="cover" alt="${esc(c.label)}" src="${thumb(c,i)}" width="${i.tw}" height="${i.th}" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`:`<span class="cover ph">Photos coming soon</span>`;
     return `<div class="ccard">
       <button class="cmain" data-id="${c.id}">
         <span class="cwrap">${cover}${badge(c.builder)}</span>
         <span class="body"><h3>${esc(c.label)}</h3></span>
       </button>
       <div class="ctabs">
-        <button class="ctab" data-id="${c.id}" data-mode="images">Images</button>
+        ${hasImg||!hasVid?`<button class="ctab" data-id="${c.id}" data-mode="images">Images</button>`:''}
         ${hasVid?`<button class="ctab" data-id="${c.id}" data-mode="videos">Videos</button>`:''}
       </div>
-    </div>`}).join('')}</div>`;
+    </div>`}).join('')}</div>`}`;
+  app.querySelectorAll('.rooms .seg').forEach(b=>b.onclick=()=>{location.hash=b.dataset.room?`room/${b.dataset.room}`:''});
+  app.querySelectorAll('.roomgal button').forEach(b=>b.onclick=()=>openLB(items,+b.dataset.i));
   app.querySelectorAll('.cmain').forEach(b=>b.onclick=()=>{location.hash=b.dataset.id});
   app.querySelectorAll('.ctab').forEach(b=>b.onclick=()=>{location.hash=`${b.dataset.id}/${b.dataset.mode}`});
 }
 
+const isFile = v => /\.mp4$/i.test(v);   // video hosted in assets/ instead of Vimeo
 const vimeoId = v => /^\d+$/.test(v) ? v : (String(v).match(/(\d+)(?:\D*$)/) || [])[1] || '';
 const vthumb = (c,name) => `${A}${c.id}/thumb/${name}.webp`;
 
 function client(c, mode){
   const videos = c.videos || [];
   if(mode==='videos' && !videos.length) mode='images';
+  if(videos.length && !c.images.length) mode='videos';
   const showImages = mode!=='videos';
   const showVideos = mode==='videos' || (!mode && videos.length);
   const showTabs = !mode && videos.length>0;
   const tabs = showTabs ? `<div class="segs"><button class="seg is-on" data-tab="images">Images</button><button class="seg" data-tab="videos">Videos</button></div>` : '';
   const imgPane = showImages ? (c.images.length ? `<div class="gal" id="pane-images">${c.images.map((it,i)=>`<button data-i="${i}" aria-label="Open photo ${i+1}"><img alt="${esc(c.label)} ${i+1}" src="${thumb(c,it)}" width="${it.tw}" height="${it.th}" ${i<8?'':'loading="lazy" '}decoding="async"></button>`).join('')}</div>` : `<div id="pane-images"><p class="vempty">Photos coming soon.</p></div>`) : '';
-  const vidPane = showVideos ? `<div class="vidgal" id="pane-videos"${showTabs?' hidden':''}>${videos.map(v=>`<div class="vcard" data-ar="${v.ar}" data-v="${esc(vimeoId(v.v))}">${v.img?`<img src="${vthumb(c,v.img)}" alt="${esc(c.label)} video" loading="lazy" decoding="async">`:''}<span class="vplay"><span>▶</span></span></div>`).join('')}</div>` : '';
+  const vidPane = showVideos ? `<div class="vidgal" id="pane-videos"${showTabs?' hidden':''}>${videos.map(v=>`<div class="vcard" data-ar="${v.ar}" data-v="${esc(isFile(v.v)?v.v:vimeoId(v.v))}">${v.img?`<img src="${vthumb(c,v.img)}" alt="${esc(c.label)} video" loading="lazy" decoding="async">`:''}<span class="vplay"><span>▶</span></span></div>`).join('')}</div>` : '';
   app.innerHTML = `
   <button class="back" id="back">← All projects</button>
   <section class="chead"><h1>${esc(c.label)}</h1>${badge(c.builder)}</section>
@@ -192,9 +212,14 @@ function client(c, mode){
   ${imgPane}
   ${vidPane}`;
   document.getElementById('back').onclick=()=>{location.hash=''};
-  app.querySelectorAll('.gal button').forEach(b=>b.onclick=()=>openLB(c,+b.dataset.i));
+  app.querySelectorAll('.gal button').forEach(b=>b.onclick=()=>openLB(c.images.map(it=>({c,it})),+b.dataset.i));
   app.querySelectorAll('.vcard').forEach(card=>card.onclick=()=>{
     const id=card.dataset.v;
+    if(isFile(id)){
+      const box=document.createElement('div'); box.className='vcard'; box.dataset.ar=card.dataset.ar;
+      box.innerHTML=`<video src="${A}${id}" controls autoplay playsinline></video>`;
+      card.replaceWith(box); return;
+    }
     card.innerHTML=`<iframe src="https://player.vimeo.com/video/${id}?title=0&byline=0&portrait=0&autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
   });
   if(showTabs){
@@ -209,18 +234,18 @@ function client(c, mode){
 /* ───────── LIGHTBOX ───────── */
 const lb=document.getElementById('lb'), stage=document.getElementById('lb-stage');
 let cur=null;
-function openLB(c,i){ cur={c,i}; renderLB(); lb.hidden=false; document.body.style.overflow='hidden'; document.getElementById('lb-close').focus(); }
+function openLB(items,i){ cur={items,i}; renderLB(); lb.hidden=false; document.body.style.overflow='hidden'; document.getElementById('lb-close').focus(); }
 function renderLB(){
-  const {c,i}=cur, items=c.images, it=items[i];
+  const {items,i}=cur, {c,it}=items[i];
   document.getElementById('lb-count').textContent=`${i+1} / ${items.length}`;
   document.getElementById('lb-cap').textContent=c.label;
   const nav=items.length>1?`<button class="nv prev" aria-label="Previous">‹</button><button class="nv next" aria-label="Next">›</button>`:'';
   stage.innerHTML=`<img alt="${esc(c.label)} ${i+1}" src="${full(c,it)}" width="${it.fw}" height="${it.fh}" decoding="async">${nav}`;
   const p=stage.querySelector('.prev'), n=stage.querySelector('.next');
   if(p) p.onclick=()=>step(-1); if(n) n.onclick=()=>step(1);
-  if(items.length>1) new Image().src=full(c,items[(i+1)%items.length]);   // preload next
+  if(items.length>1) { const x=items[(i+1)%items.length]; new Image().src=full(x.c,x.it); }   // preload next
 }
-function step(d){ cur.i=(cur.i+d+cur.c.images.length)%cur.c.images.length; renderLB(); }
+function step(d){ cur.i=(cur.i+d+cur.items.length)%cur.items.length; renderLB(); }
 function closeLB(){ lb.hidden=true; document.body.style.overflow=''; cur=null; }
 document.getElementById('lb-close').onclick=closeLB;
 lb.addEventListener('click',e=>{ if(e.target===lb||e.target===stage) closeLB(); });
@@ -234,6 +259,7 @@ stage.addEventListener('touchend',e=>{ if(tx===null||!cur) return; const dx=e.ch
 function route(){
   if(cur) closeLB();
   const [rawId,mode]=location.hash.replace(/^#/,'').split('/');
+  if(rawId==='room' && TABS.some(([k])=>k && k===mode)){ home(mode); return; }
   const c=CLIENTS.find(x=>x.id===decodeURIComponent(rawId));
   if(c){ client(c,mode); window.scrollTo(0,0); } else home();
 }

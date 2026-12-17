@@ -26,15 +26,21 @@ ROTATE.update({('Mohan', f): 90 for f in ('183A0156.JPG','183A0158.JPG','183A016
 
 # Display title (Mr./Mrs.) and builder per client. Folder name stays the client name; label = title + name.
 # builder -> logos/builders/<id>.svg with its width/height (for layout). None = individual house.
-BUILDERS = {'brigade': (89, 102, 'svg'), 'ayana': (316, 169, 'svg'), 'florence': (130, 58, 'png')}
+BUILDERS = {'jomo': (400, 135, 'png'), 'casagrand': (400, 135, 'png'), 'silversky': (400, 135, 'png'), 'brigade': (400, 135, 'png'), 'ayana': (316, 169, 'svg'), 'florence': (130, 58, 'png')}
 META = {
-    'Mohan': ('Mr.', None), 'Suraj': ('Mr.', None), 'Preethi Illam': ('', None),
-    'KrishnaPriya': ('Mrs.', 'brigade'), 'poornima': ('Mrs.', None), 'Yogeshwari': ('Mrs.', 'brigade'), 'Ramakrishnan': ('Mr.', 'brigade'),
-    'Priya Meghanathan': ('Mrs.', 'ayana'), 'Sunil': ('Mr.', None),
+    'Mohan': ('Mr.', 'jomo'), 'Suraj': ('Mr.', 'silversky'), 'Preethi Illam': ('', 'jomo'),
+    'KrishnaPriya': ('Mrs.', 'brigade'), 'poornima': ('Mrs.', 'brigade'), 'Yogeshwari': ('Mrs.', 'brigade'), 'Ramakrishnan': ('Mr.', 'brigade'),
+    'Priya Meghanathan': ('Mrs.', 'ayana'), 'Sunil': ('Mr.', 'jomo'),
     'Mrs.Asha Narayan': ('Mrs.', 'florence'),
 }
 COVER = {'Mrs.Asha Narayan': 'L1.png', 'poornima': '183A0114.JPG'}   # tile cover when it should not be the first photo (gallery order is unchanged)
 DISPLAY = {'Mrs.Asha Narayan': 'Asha Narayan', 'poornima': 'Poornima'}   # shown name when it differs from the folder name
+
+# Photos hidden from these client galleries (owner picked which ones to show). Names are the output names.
+DROP = {
+    'mohan': '183a0163 183a0164 183a0165 183a0166 183a0171 183a0177 183a0182 183a0185 183a0201 183a0202 183a0207 183a0209 183a0221 183a0230 183a0235 183a0238 183a0240'.split(),
+    'suraj': 'jomo-editedphotos-hires-3 jomo-editedphotos-hires-4 jomo-editedphotos-hires-5 jomo-editedphotos-hires-6 jomo-editedphotos-hires-8 jomo-editedphotos-hires-9 jomo-editedphotos-hires-10 jomo-editedphotos-hires-15 jomo-editedphotos-hires-17 jomo-editedphotos-hires-18 jomo-editedphotos-hires-19 jomo-editedphotos-hires-20 jomo-editedphotos-hires-21 jomo-editedphotos-hires-22 jomo-editedphotos-hires-23 jomo-editedphotos-hires-24 jomo-editedphotos-hires-25 jomo-editedphotos-hires-26 jomo-editedphotos-hires-27 jomo-editedphotos-hires-28 jomo-editedphotos-hires-29 jomo-editedphotos-hires-31 jomo-editedphotos-hires-32 jomo-editedphotos-hires-34 jomo-editedphotos-hires-36 jomo-editedphotos-hires-39 jomo-editedphotos-hires-42 jomo-editedphotos-hires-43 jomo-editedphotos-hires-44 jomo-editedphotos-hires-45 jomo-editedphotos-hires-46 jomo-editedphotos-hires-47 jomo-editedphotos-hires-48 jomo-editedphotos-hires-49 jomo-editedphotos-hires-50 jomo-editedphotos-hires-51 jomo-editedphotos-hires-52 jomo-editedphotos-hires-53 jomo-editedphotos-hires-54 jomo-editedphotos-hires-55 jomo-editedphotos-hires-56 jomo-editedphotos-hires-58 jomo-editedphotos-hires-59 jomo-editedphotos-hires-61 jomo-editedphotos-hires-63 jomo-editedphotos-hires-66 jomo-editedphotos-hires-68 jomo-editedphotos-hires-70 jomo-editedphotos-hires-72 jomo-editedphotos-hires-74 jomo-editedphotos-hires-79 jomo-editedphotos-hires-80 jomo-editedphotos-hires-81 jomo-editedphotos-hires-82 jomo-editedphotos-hires-86 jomo-editedphotos-hires-87 jomo-editedphotos-hires-88 jomo-editedphotos-hires-90 jomo-editedphotos-hires-92 jomo-editedphotos-hires-94 jomo-editedphotos-hires-95 jomo-editedphotos-hires-97 jomo-editedphotos-hires-98 jomo-editedphotos-hires-99 jomo-editedphotos-hires-100 jomo-editedphotos-hires-101 jomo-editedphotos-hires-102 jomo-editedphotos-hires-103 jomo-editedphotos-hires-105 jomo-editedphotos-hires-107 jomo-editedphotos-hires-108 jomo-editedphotos-hires-110 jomo-editedphotos-hires-111 jomo-editedphotos-hires-114 jomo-editedphotos-hires-115 jomo-editedphotos-hires-116 jomo-editedphotos-hires-119 jomo-editedphotos-hires-120 jomo-editedphotos-hires-123 jomo-editedphotos-hires-124 jomo-editedphotos-hires-125 jomo-editedphotos-hires-126 jomo-editedphotos-hires-127 jomo-editedphotos-hires-128 jomo-editedphotos-hires-129 jomo-editedphotos-hires-130 jomo-editedphotos-hires-131 jomo-editedphotos-hires-132 jomo-editedphotos-hires-133 jomo-editedphotos-hires-136 jomo-editedphotos-hires-137 jomo-editedphotos-hires'.split(),
+}
 
 def nat(s): return [int(t) if t.isdigit() else t.lower() for t in re.split(r'(\d+)', s)]
 def slug(s): return re.sub(r'-+', '-', re.sub(r'[^a-z0-9]+', '-', s.lower())).strip('-')
@@ -74,6 +80,8 @@ for client in sorted(os.listdir(SRC), key=nat):
     if client in SELECT: files = [f for f in SELECT[client] if f in files]
     if not files: continue
     cs, imgs, used = slug(SLUG.get(client, client)), [], set()
+    files = [f for f in files if slug(os.path.splitext(f)[0]) not in DROP.get(cs, [])]
+    if not files: continue
     for f in files:
         name = slug(os.path.splitext(f)[0]) or 'img'
         while name in used: name += '-x'
@@ -88,6 +96,13 @@ for client in sorted(os.listdir(SRC), key=nat):
     manifest.append({'id': cs, 'name': client, 'label': (title + ' ' + DISPLAY.get(client, client)).strip(), 'cover': (slug(os.path.splitext(COVER[client])[0]) if client in COVER else imgs[0]['n']),
                      'builder': {'f': b, 'w': BUILDERS[b][0], 'h': BUILDERS[b][1], 'e': BUILDERS[b][2]} if b else None, 'videos': VIDEOS.get(cs, []), 'images': imgs})
     print(client, len(imgs), flush=True)
+# video-only clients (no photo folder); their files already live in public_html/assets/<id>/
+manifest += json.load(open(os.path.join(ROOT, 'tools', 'video_clients.json'), encoding='utf-8'))
+# gallery order: living, kitchen/dining, TV unit, pooja, bedrooms, rest (tools/order.json)
+GALLERY = json.load(open(os.path.join(ROOT, 'tools', 'order.json'), encoding='utf-8'))
+for c in manifest:
+    seq = GALLERY.get(c['id'], [])
+    c['images'].sort(key=lambda i: seq.index(i['n']) if i['n'] in seq else len(seq))
 manifest.sort(key=lambda c: ORDER.index(c['id']) if c['id'] in ORDER else len(ORDER))
 import shutil
 os.makedirs(f'{OUT}/builders', exist_ok=True)
