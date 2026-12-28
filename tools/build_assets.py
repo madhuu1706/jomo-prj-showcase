@@ -18,7 +18,7 @@ SELECT = {'poornima': ['183A0001.JPG', '183A0024.JPG', '183A0039.JPG', '183A0050
                        '183A0090.JPG', '183A0114.JPG', '183A0149.JPG', '183A0137.JPG', '183A0146.JPG']}
 SLUG = {'Mrs.Asha Narayan': 'Asha Narayan', 'KrishnaPriya': 'poornima', 'poornima': 'mrs-poornima'}
 # client page order on the site (anything not listed goes last, alphabetical)
-ORDER = ['anitha', 'asha-ravichandran', 'asha-narayan', 'suraj', 'priya-meghanathan', 'preethi-illam', 'mrs-poornima', 'yogeshwari', 'ramakrishnan', 'mohan', 'sunil', 'poornima']
+ORDER = ['pooja', 'anitha', 'asha-ravichandran', 'asha-narayan', 'suraj', 'priya-meghanathan', 'preethi-illam', 'mrs-poornima', 'yogeshwari', 'ramakrishnan', 'mohan', 'sunil', 'poornima']
 # Vimeo videos per client id (tools/videos.json), copied into the manifest
 VIDEOS = json.load(open(os.path.join(ROOT, 'tools', 'videos.json'), encoding='utf-8'))
 ROTATE = {('poornima', f): 90 for f in ('183A0090.JPG', '183A0149.JPG', '183A0146.JPG')}
@@ -28,12 +28,13 @@ ROTATE.update({('Mohan', f): 90 for f in ('183A0156.JPG','183A0158.JPG','183A016
 # builder -> logos/builders/<id>.svg with its width/height (for layout). None = individual house.
 BUILDERS = {'jomo': (400, 135, 'png'), 'casagrand': (400, 135, 'png'), 'silversky': (400, 135, 'png'), 'brigade': (400, 135, 'png'), 'ayana': (316, 169, 'svg'), 'florence': (130, 58, 'png')}
 META = {
+    'Pooja': ('Mrs.', 'brigade'),
     'Mohan': ('Mr.', 'jomo'), 'Suraj': ('Mr.', 'silversky'), 'Preethi Illam': ('', 'jomo'),
     'KrishnaPriya': ('Mrs.', 'brigade'), 'poornima': ('Mrs.', 'brigade'), 'Yogeshwari': ('Mrs.', 'brigade'), 'Ramakrishnan': ('Mr.', 'brigade'),
     'Priya Meghanathan': ('Mrs.', 'ayana'), 'Sunil': ('Mr.', 'jomo'),
     'Mrs.Asha Narayan': ('Mrs.', 'florence'),
 }
-COVER = {'Mrs.Asha Narayan': 'L1.png', 'poornima': '183A0114.JPG'}   # tile cover when it should not be the first photo (gallery order is unchanged)
+COVER = {'Pooja': 'l1 (3).HEIC', 'Mrs.Asha Narayan': 'L1.png', 'poornima': '183A0114.JPG'}   # tile cover when it should not be the first photo (gallery order is unchanged)
 DISPLAY = {'Mrs.Asha Narayan': 'Asha Narayan', 'poornima': 'Poornima'}   # shown name when it differs from the folder name
 
 # Photos hidden from these client galleries (owner picked which ones to show). Names are the output names.
